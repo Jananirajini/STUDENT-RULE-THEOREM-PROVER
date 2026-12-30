@@ -1,0 +1,167 @@
+{
+  "Academic Eligibility": {
+    "description": "Determine honors eligibility, scholarship qualification, and graduation status from student records.",
+    "facts": [
+      "high_gpa",
+      "good_attendance",
+      "completed_capstone",
+      "volunteer_hours",
+      "no_disciplinary_issues"
+    ],
+    "rules": [
+      {
+        "id": "R1",
+        "if": [
+          "high_gpa",
+          "good_attendance"
+        ],
+        "then": "deans_list",
+        "explanation": "Students with high GPA and good attendance qualify for the Dean's List."
+      },
+      {
+        "id": "R2",
+        "if": [
+          "deans_list",
+          "volunteer_hours"
+        ],
+        "then": "scholarship_eligible",
+        "explanation": "Dean's List students with volunteer hours are eligible for a merit scholarship."
+      },
+      {
+        "id": "R3",
+        "if": [
+          "completed_capstone",
+          "no_disciplinary_issues"
+        ],
+        "then": "graduation_cleared",
+        "explanation": "Completing the capstone with no disciplinary issues clears a student for graduation."
+      },
+      {
+        "id": "R4",
+        "if": [
+          "deans_list",
+          "graduation_cleared"
+        ],
+        "then": "honors_graduate",
+        "explanation": "Clearing graduation while on the Dean's List awards Honors Graduate status."
+      },
+      {
+        "id": "R5",
+        "if": [
+          "honors_graduate",
+          "scholarship_eligible"
+        ],
+        "then": "chancellor_award",
+        "explanation": "Honors graduates who are scholarship eligible qualify for the Chancellor's Award."
+      }
+    ],
+    "default_goal": "chancellor_award"
+  },
+  "Propositional Logic Practice": {
+    "description": "Classic forward & backward chaining logic puzzle for learning Modus Ponens derivations.",
+    "facts": [
+      "A",
+      "B"
+    ],
+    "rules": [
+      {
+        "id": "R1",
+        "if": [
+          "A",
+          "B"
+        ],
+        "then": "C",
+        "explanation": "A and B imply C."
+      },
+      {
+        "id": "R2",
+        "if": [
+          "C"
+        ],
+        "then": "D",
+        "explanation": "C implies D."
+      },
+      {
+        "id": "R3",
+        "if": [
+          "D",
+          "B"
+        ],
+        "then": "E",
+        "explanation": "D and B imply E."
+      },
+      {
+        "id": "R4",
+        "if": [
+          "E"
+        ],
+        "then": "Q",
+        "explanation": "E implies Q (target theorem)."
+      },
+      {
+        "id": "R5",
+        "if": [
+          "F"
+        ],
+        "then": "G",
+        "explanation": "Unused distractor rule: F implies G."
+      }
+    ],
+    "default_goal": "Q"
+  },
+  "CS Course Prerequisite Check": {
+    "description": "Check if a student can enroll in advanced AI/ML courses based on completed prerequisites.",
+    "facts": [
+      "intro_programming",
+      "discrete_math",
+      "linear_algebra",
+      "probability_stats"
+    ],
+    "rules": [
+      {
+        "id": "R1",
+        "if": [
+          "intro_programming",
+          "discrete_math"
+        ],
+        "then": "data_structures",
+        "explanation": "Intro Programming + Discrete Math unlock Data Structures."
+      },
+      {
+        "id": "R2",
+        "if": [
+          "data_structures"
+        ],
+        "then": "algorithms",
+        "explanation": "Data Structures unlocks Algorithms."
+      },
+      {
+        "id": "R3",
+        "if": [
+          "linear_algebra",
+          "probability_stats"
+        ],
+        "then": "math_for_ml",
+        "explanation": "Linear Algebra + Probability unlock Math for ML."
+      },
+      {
+        "id": "R4",
+        "if": [
+          "algorithms",
+          "math_for_ml"
+        ],
+        "then": "machine_learning",
+        "explanation": "Algorithms + Math for ML unlock Machine Learning."
+      },
+      {
+        "id": "R5",
+        "if": [
+          "machine_learning"
+        ],
+        "then": "deep_learning",
+        "explanation": "Machine Learning unlocks Deep Learning."
+      }
+    ],
+    "default_goal": "deep_learning"
+  }
+}
